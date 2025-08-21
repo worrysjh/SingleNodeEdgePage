@@ -1,0 +1,16 @@
+{
+  "nodes": [
+    { "id": "web", "type": "web-server", "label": "Web Server", "ip": "192.168.1.10", "protocol": "HTTP/HTTPS", "position": { "x": 150, "y": 160 } },
+    { "id": "api", "type": "api-gateway", "label": "API Gateway", "ip": "192.168.1.20", "protocol": "REST/GraphQL", "position": { "x": 520, "y": 160 } },
+    { "id": "db",  "type": "database", "label": "Main Database", "ip": "192.168.1.30", "protocol": "PostgreSQL", "position": { "x": 520, "y": 360 } },
+    { "id": "cache","type": "cache", "label": "Redis Cache", "ip": "192.168.1.40", "protocol": "Redis", "position": { "x": 150, "y": 360 } }
+  ],
+  "edges": [
+    { "source": "web", "target": "api", "kind": "http", "label": "8080" },
+    { "source": "web", "target": "cache", "kind": "http", "label": "8080" },
+    { "source": "db", "target": "cache", "kind": "query", "label": "3306" },
+    { "source": "api", "target": "db", "kind": "query", "label": "3306" },
+    { "source": "api", "target": "cache", "kind": "sync", "label": "6379" },
+    { "source": "cache", "target": "db", "kind": "sync", "label": "6379" }
+  ]
+}
